@@ -1,0 +1,199 @@
+{
+  "raw_shape": [
+    21263,
+    82
+  ],
+  "dedup_shape": [
+    21197,
+    82
+  ],
+  "removed_duplicates": 66,
+  "n_feat_duplicates": 6093,
+  "n_unique_comps": 15170,
+  "n_missing": 0,
+  "int_cols": [
+    "number_of_elements",
+    "range_atomic_radius",
+    "range_Valence"
+  ],
+  "n_float_cols": 79,
+  "target_stats": {
+    "count": 21263,
+    "min": 0.00021,
+    "q25": 5.365,
+    "median": 20.0,
+    "mean": 34.42121913535249,
+    "q75": 63.0,
+    "std": 34.2543624487443,
+    "max": 185.0,
+    "skewness": 0.8602232926106779
+  },
+  "pct_lt10": 36.34952734797536,
+  "pct_gt80": 16.690965526971734,
+  "n_features_gt5pct_outliers": 31,
+  "median_outlier_pct": 2.3232845788458825,
+  "top5_outlier_features": [
+    {
+      "feature": "std_Density",
+      "iqr_outliers": 3497,
+      "outlier_pct": 16.446409255514276
+    },
+    {
+      "feature": "wtd_entropy_ElectronAffinity",
+      "iqr_outliers": 3428,
+      "outlier_pct": 16.1219018953111
+    },
+    {
+      "feature": "gmean_atomic_mass",
+      "iqr_outliers": 3314,
+      "outlier_pct": 15.585759300192823
+    },
+    {
+      "feature": "range_Density",
+      "iqr_outliers": 2908,
+      "outlier_pct": 13.676339180736491
+    },
+    {
+      "feature": "wtd_std_FusionHeat",
+      "iqr_outliers": 2641,
+      "outlier_pct": 12.420636786906833
+    }
+  ],
+  "n_pairs_gt09": 74,
+  "n_pairs_gt08": 159,
+  "top5_correlations": {
+    "wtd_std_ThermalConductivity": 0.7212710791834752,
+    "range_ThermalConductivity": 0.6876539119498936,
+    "range_atomic_radius": 0.6537590446423303,
+    "std_ThermalConductivity": 0.6536319815469761,
+    "wtd_mean_Valence": -0.6324010170934358
+  },
+  "split_sizes": {
+    "train": 14837,
+    "val": 3180,
+    "test": 3180
+  },
+  "outlier_ablation": [
+    {
+      "Preprocessing": "StandardScaler (preserve outliers)",
+      "RMSE": 17.94485017739724,
+      "MAE": 13.630901145692514,
+      "R2": 0.726300722810242
+    },
+    {
+      "Preprocessing": "RobustScaler (IQR scaling)",
+      "RMSE": 17.99249888162548,
+      "MAE": 13.65203259920141,
+      "R2": 0.7248452935233051
+    },
+    {
+      "Preprocessing": "1st-99th Clipping + StandardScaler",
+      "RMSE": 18.037520017603008,
+      "MAE": 13.736743806336573,
+      "R2": 0.7234665772048868
+    }
+  ],
+  "best_ridge_alpha": 0.1,
+  "xgb_best_iter": 479,
+  "lgb_best_iter": 1035,
+  "resnet_best_epoch": 187,
+  "resnet_stopped_epoch": 200,
+  "resnet_params": 419585,
+  "model_results": [
+    {
+      "Model": "Ridge Regression (Linear Baseline)",
+      "Family": "Linear",
+      "Val_RMSE": 17.85460794820819,
+      "Val_MAE": 13.58275912126505,
+      "Val_R2": 0.7290465945342641,
+      "Test_RMSE": 17.123246950200475,
+      "Test_MAE": 13.07300619323274,
+      "Test_R2": 0.7502655878805929
+    },
+    {
+      "Model": "XGBoost Regressor",
+      "Family": "GBDT (Depth-wise)",
+      "Val_RMSE": 9.35071082064622,
+      "Val_MAE": 5.459070122841437,
+      "Val_R2": 0.9256838454016666,
+      "Test_RMSE": 9.208088035468473,
+      "Test_MAE": 5.437363099122015,
+      "Test_R2": 0.9277820634412852
+    },
+    {
+      "Model": "LightGBM Regressor",
+      "Family": "GBDT (Leaf-wise)",
+      "Val_RMSE": 9.310704003934557,
+      "Val_MAE": 5.3894644329685475,
+      "Val_R2": 0.9263184051794808,
+      "Test_RMSE": 9.181471132573696,
+      "Test_MAE": 5.3447907078796835,
+      "Test_R2": 0.9281989664108224
+    },
+    {
+      "Model": "PyTorch Tabular ResNet",
+      "Family": "Deep Learning",
+      "Val_RMSE": 10.003608245607879,
+      "Val_MAE": 5.895767877880252,
+      "Val_R2": 0.9149435350943762,
+      "Test_RMSE": 9.91315089321276,
+      "Test_MAE": 5.863851136349302,
+      "Test_R2": 0.9162992048925719
+    }
+  ],
+  "best_model": "LightGBM Regressor",
+  "regime_errors": [
+    {
+      "Tc Regime": "Low (<10 K)",
+      "Count": 1154,
+      "RMSE (K)": 4.580944908318202,
+      "MAE (K)": 2.3729617009559347
+    },
+    {
+      "Tc Regime": "Moderate (10-40 K)",
+      "Count": 935,
+      "RMSE (K)": 9.344028939471194,
+      "MAE (K)": 5.596239172049845
+    },
+    {
+      "Tc Regime": "High (40-80 K)",
+      "Count": 561,
+      "RMSE (K)": 11.783831221364329,
+      "MAE (K)": 8.799455599084155
+    },
+    {
+      "Tc Regime": "Very High (>=80 K)",
+      "Count": 530,
+      "RMSE (K)": 12.613259526566175,
+      "MAE (K)": 7.715204587172505
+    }
+  ],
+  "top10_importance": {
+    "range_ThermalConductivity": 31.533319627319912,
+    "range_atomic_radius": 10.136050696539769,
+    "wtd_std_ThermalConductivity": 8.580456565853817,
+    "wtd_gmean_ThermalConductivity": 6.5370973791805635,
+    "wtd_mean_Valence": 4.560907122619503,
+    "wtd_mean_ThermalConductivity": 3.2213917393369207,
+    "wtd_gmean_ElectronAffinity": 2.4456739881989447,
+    "wtd_std_ElectronAffinity": 2.2365250223495106,
+    "wtd_gmean_Valence": 1.9544708581780028,
+    "wtd_entropy_atomic_mass": 1.8076923981185335
+  },
+  "grouped_split": {
+    "train": 14956,
+    "val": 3152,
+    "test": 3089,
+    "lgb_best_iter": 1055,
+    "val_metrics": {
+      "RMSE": 9.83831297916296,
+      "MAE": 5.542075839529397,
+      "R2": 0.9093308277606271
+    },
+    "test_metrics": {
+      "RMSE": 9.2921437911296,
+      "MAE": 5.432590648386188,
+      "R2": 0.923336136707085
+    }
+  }
+}
