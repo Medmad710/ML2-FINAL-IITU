@@ -20,3 +20,5 @@ agents/
 .antigravityignore
 .npmrc
 pytest.ini
+colab_results/
+colab_results.zip

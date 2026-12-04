@@ -5,10 +5,10 @@
 ## Overview
 Predicting the critical temperature ($T_c$) of superconductors from chemical composition is an open challenge in condensed matter physics and materials discovery: conventional BCS theory does not generalize to high-$T_c$ unconventional families (e.g., cuprates, iron-based pnictides), while *ab initio* DFT/Eliashberg calculations are too expensive for high-throughput screening.
 
-Using the **UCI Superconductivity dataset** (ID 464; 21,263 superconductors, 81 composition-derived physicochemical descriptors, target `critical_temp` in Kelvin), this project formulates a leak-free **Supervised Tabular Regression** pipeline comparing three distinct model families:
+Using the **UCI Superconductivity dataset** (ID 464; 21,263 raw / 21,197 deduplicated superconductors, 15,170 unique chemical compositions, 81 composition-derived physicochemical descriptors, target `critical_temp` in Kelvin), this project formulates a strictly leak-free **Composition-Grouped Supervised Tabular Regression** pipeline comparing three distinct model families:
 1. **Linear Baseline:** Ridge Regression
 2. **Gradient Boosted Decision Trees:** XGBoost (depth-wise) & LightGBM (leaf-wise)
-3. **Deep Learning for Tabular Data:** PyTorch Tabular ResNet (following Gorishniy et al., 2021)
+3. **Deep Learning for Tabular Data:** PyTorch Pre-Activation Tabular ResNet (Gorishniy et al., 2021)
 
 ---
 
@@ -16,11 +16,11 @@ Using the **UCI Superconductivity dataset** (ID 464; 21,263 superconductors, 81 
 
 ```text
 ├── notebooks/
-│   └── lab6_superconductivity.ipynb      # Fully executed, reproducible notebook (SEED = 42)
+│   └── lab6_superconductivity.ipynb      # Reproducible notebook (SEED = 42, Colab & local ready)
 ├── docs/
 │   ├── final_report.md                   # Complete academic report (Markdown)
 │   └── Lab6_Superconductivity_Report.pdf # Publication-quality standalone PDF report
-├── figures/                              # All 7 high-resolution (150 DPI) EDA & model plots
+├── figures/                              # All 8 high-resolution (150 DPI) EDA, model & SHAP plots
 ├── data/
 │   └── results_summary.json              # Machine-readable summary of all metrics & diagnostics
 ├── requirements.txt                      # Python dependencies
@@ -41,15 +41,18 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/lab6_superconducti
 
 ---
 
-## Final Test Metrics Comparison
+## Final Metrics Comparison (Strictly Leak-Free Composition-Grouped Protocol)
 
-All primary models were evaluated on a deduplicated, quantile-stratified **70% / 15% / 15%** Train/Val/Test split ($N = 21{,}197$, `SEED = 42`). To assess composition-level leakage across 6,093 duplicate feature vectors, we also evaluated our best model (**LightGBM**) on a strict **Composition-Grouped Split** (`GroupShuffleSplit` with 0 shared compositions across splits).
+All four models were tuned inside the Development set (`18,005` rows / `12,894` unique compositions), evaluated via **5-Fold Composition-Grouped CV (`GroupKFold`, 0 shared compositions across folds)**, refitted on 100% of Dev using median CV iterations/epochs, and evaluated on an untouched **Composition-Grouped Holdout Test Set** (`3,192` rows / `2,276` unique compositions, 0 overlap) with physical non-negativity enforced ($\hat{T}_c \ge 0$ K).
 
-| Model / Evaluation Protocol | Family | Val RMSE (K) | Test RMSE (K) | Test MAE (K) | Test $R^2$ |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **LightGBM Regressor** *(Stratified Split — Best)* | GBDT (Leaf-wise) | **9.311** | **9.181** | **5.345** | **0.9282** |
-| **XGBoost Regressor** *(Stratified Split)* | GBDT (Depth-wise) | 9.351 | 9.208 | 5.437 | 0.9278 |
-| **PyTorch Tabular ResNet** *(Stratified Split)* | Deep Learning | 10.004 | 9.913 | 5.864 | 0.9163 |
-| **Ridge Regression ($\alpha = 0.1$)** *(Stratified Split)* | Linear Baseline | 17.855 | 17.123 | 13.073 | 0.7503 |
-| **LightGBM Regressor** *(Composition-Grouped Split, 0 overlap)* | GBDT (Leaf-wise) | 9.838 | **9.292** | **5.433** | **0.9233** |
-| *Hamidieh (2018) — XGBoost (10-fold CV)* | *Literature Ref.* | *—* | *~9.5* | *—* | *~0.92* |
+| Model | Family | 5-Fold GroupCV RMSE (K) | 5-Fold GroupCV $R^2$ | Test RMSE (K) | Test MAE (K) | Test $R^2$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **XGBoost Regressor** *(Best)* | GBDT (Depth-wise) | **9.413 ± 0.270** | **0.9256 ± 0.0057** | **9.883** | **5.407** | **0.9083** |
+| **LightGBM Regressor** | GBDT (Leaf-wise) | 9.430 ± 0.236 | 0.9253 ± 0.0052 | 9.911 | 5.443 | 0.9078 |
+| **PyTorch Tabular ResNet** | Deep Learning | 10.039 ± 0.388 | 0.9152 ± 0.0089 | 10.749 | 6.579 | 0.8915 |
+| **Ridge Regression ($\alpha = 0.01$)** | Linear Baseline | 17.406 ± 0.383 | 0.7458 ± 0.0089 | 17.412 | 12.756 | 0.7154 |
+
+### Literature Comparability (Full-Dataset 5-Fold CV, XGBoost)
+- **Quantile-Stratified Row CV (Hamidieh-comparable):** `9.120 ± 0.121` K RMSE ($R^2 = 0.9292 \pm 0.0022$)
+- **Composition-Grouped CV (0 overlap):** `9.321 ± 0.465` K RMSE ($R^2 = 0.9260 \pm 0.0058$) — exposing **`+0.201` K** optimistic leakage bias in row-level splitting
+- *Hamidieh (2018) Reference (10-fold Row CV, XGBoost):* `~9.5` K RMSE ($R^2 \approx 0.92$)

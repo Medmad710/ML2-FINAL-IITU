@@ -8,7 +8,8 @@
     82
   ],
   "removed_duplicates": 66,
-  "n_feat_duplicates": 6093,
+  "n_raw_feat_duplicates": 6093,
+  "n_dedup_feat_duplicates": 6027,
   "n_unique_comps": 15170,
   "n_missing": 0,
   "int_cols": [
@@ -18,182 +19,424 @@
   ],
   "n_float_cols": 79,
   "target_stats": {
-    "count": 21263,
+    "count": 21197,
     "min": 0.00021,
-    "q25": 5.365,
+    "q25": 5.38,
     "median": 20.0,
-    "mean": 34.42121913535249,
+    "mean": 34.49453222036137,
     "q75": 63.0,
-    "std": 34.2543624487443,
+    "std": 34.276465007896306,
     "max": 185.0,
-    "skewness": 0.8602232926106779
+    "skewness": 0.8558996652434142
   },
-  "pct_lt10": 36.34952734797536,
-  "pct_gt80": 16.690965526971734,
+  "pct_lt10": 36.31645987639761,
+  "pct_gt80": 16.73821767231212,
   "n_features_gt5pct_outliers": 31,
-  "median_outlier_pct": 2.3232845788458825,
+  "median_outlier_pct": 2.306930225975374,
   "top5_outlier_features": [
     {
       "feature": "std_Density",
-      "iqr_outliers": 3497,
-      "outlier_pct": 16.446409255514276
+      "iqr_outliers": 3505,
+      "outlier_pct": 16.53535877718545
     },
     {
       "feature": "wtd_entropy_ElectronAffinity",
-      "iqr_outliers": 3428,
-      "outlier_pct": 16.1219018953111
+      "iqr_outliers": 3435,
+      "outlier_pct": 16.20512336651413
     },
     {
       "feature": "gmean_atomic_mass",
-      "iqr_outliers": 3314,
-      "outlier_pct": 15.585759300192823
+      "iqr_outliers": 3324,
+      "outlier_pct": 15.681464358163892
     },
     {
       "feature": "range_Density",
-      "iqr_outliers": 2908,
-      "outlier_pct": 13.676339180736491
+      "iqr_outliers": 2894,
+      "outlier_pct": 13.652875406897202
     },
     {
       "feature": "wtd_std_FusionHeat",
-      "iqr_outliers": 2641,
-      "outlier_pct": 12.420636786906833
+      "iqr_outliers": 2629,
+      "outlier_pct": 12.402698495070057
     }
   ],
   "n_pairs_gt09": 74,
   "n_pairs_gt08": 159,
   "top5_correlations": {
-    "wtd_std_ThermalConductivity": 0.7212710791834752,
-    "range_ThermalConductivity": 0.6876539119498936,
-    "range_atomic_radius": 0.6537590446423303,
-    "std_ThermalConductivity": 0.6536319815469761,
-    "wtd_mean_Valence": -0.6324010170934358
+    "wtd_std_ThermalConductivity": 0.7209603122402324,
+    "range_ThermalConductivity": 0.6872821341983716,
+    "range_atomic_radius": 0.6533940754080698,
+    "std_ThermalConductivity": 0.6532321929979555,
+    "wtd_mean_Valence": -0.6319236572051089
   },
   "split_sizes": {
-    "train": 14837,
-    "val": 3180,
-    "test": 3180
+    "dev_rows": 18005,
+    "dev_comps": 12894,
+    "test_rows": 3192,
+    "test_comps": 2276,
+    "n_folds": 5
   },
-  "outlier_ablation": [
+  "preproc_ablation": [
     {
       "Preprocessing": "StandardScaler (preserve outliers)",
-      "RMSE": 17.94485017739724,
-      "MAE": 13.630901145692514,
-      "R2": 0.726300722810242
+      "Best_alpha": 1.0,
+      "RMSE": 17.467241587278448,
+      "MAE": 12.904485710682726,
+      "R2": 0.7392019312706957,
+      "n_neg_raw": 317
     },
     {
       "Preprocessing": "RobustScaler (IQR scaling)",
-      "RMSE": 17.99249888162548,
-      "MAE": 13.65203259920141,
-      "R2": 0.7248452935233051
+      "Best_alpha": 0.1,
+      "RMSE": 17.47301898624485,
+      "MAE": 12.930161665557195,
+      "R2": 0.7390293815677451,
+      "n_neg_raw": 327
     },
     {
       "Preprocessing": "1st-99th Clipping + StandardScaler",
-      "RMSE": 18.037520017603008,
-      "MAE": 13.736743806336573,
-      "R2": 0.7234665772048868
+      "Best_alpha": 1.0,
+      "RMSE": 17.489864135966,
+      "MAE": 12.999457104577061,
+      "R2": 0.73852595302977,
+      "n_neg_raw": 341
+    },
+    {
+      "Preprocessing": "QuantileTransformer (normal)",
+      "Best_alpha": 10.0,
+      "RMSE": 17.600501613103734,
+      "MAE": 13.205644047336529,
+      "R2": 0.7352074220521352,
+      "n_neg_raw": 332
     }
   ],
-  "best_ridge_alpha": 0.1,
-  "xgb_best_iter": 479,
-  "lgb_best_iter": 1035,
-  "resnet_best_epoch": 187,
-  "resnet_stopped_epoch": 200,
-  "resnet_params": 419585,
+  "target_ablation": [
+    {
+      "Target Scale (LightGBM)": "Raw critical_temp (K) + clip(>=0)",
+      "RMSE": 9.615746936423072,
+      "MAE": 5.432641398936718,
+      "R2": 0.9209645796341973,
+      "n_neg_raw": 15
+    },
+    {
+      "Target Scale (LightGBM)": "log1p(critical_temp) -> expm1",
+      "RMSE": 10.360548997386312,
+      "MAE": 5.763692459695255,
+      "R2": 0.9082467925494009,
+      "n_neg_raw": 0
+    }
+  ],
+  "best_ridge_alpha": 0.01,
+  "xgb_tuning": [
+    {
+      "config": "d10_lr003_mcw5_col06",
+      "best_iter": 508,
+      "Val_RMSE": 9.535037321601584,
+      "Val_MAE": 5.312050340352879,
+      "Val_R2": 0.9222857765632679
+    },
+    {
+      "config": "d8_lr005_mcw3_col07",
+      "best_iter": 510,
+      "Val_RMSE": 9.56187488776124,
+      "Val_MAE": 5.348536816897532,
+      "Val_R2": 0.9218476879181752
+    },
+    {
+      "config": "d8_lr003_mcw5_col06",
+      "best_iter": 924,
+      "Val_RMSE": 9.570525930883663,
+      "Val_MAE": 5.363166787127043,
+      "Val_R2": 0.9217062083698777
+    },
+    {
+      "config": "d7_lr003_mcw1_col08",
+      "best_iter": 922,
+      "Val_RMSE": 9.583889078042816,
+      "Val_MAE": 5.447740548676215,
+      "Val_R2": 0.9214874154012409
+    },
+    {
+      "config": "d6_lr003_mcw3_col07",
+      "best_iter": 1347,
+      "Val_RMSE": 9.650394978473997,
+      "Val_MAE": 5.540728914870908,
+      "Val_R2": 0.9203939830468381
+    },
+    {
+      "config": "d8_lr003_mcw3_col07",
+      "best_iter": 862,
+      "Val_RMSE": 9.654318439253625,
+      "Val_MAE": 5.351102858844028,
+      "Val_R2": 0.9203292407069367
+    }
+  ],
+  "best_xgb_cfg": {
+    "max_depth": 10,
+    "learning_rate": 0.03,
+    "min_child_weight": 5,
+    "subsample": 0.8,
+    "colsample_bytree": 0.6,
+    "reg_alpha": 0.1,
+    "reg_lambda": 5.0
+  },
+  "xgb_cv_best_iters": [
+    508,
+    682,
+    577,
+    386,
+    443
+  ],
+  "xgb_refit_iters": 508,
+  "lgb_tuning": [
+    {
+      "config": "nl127_lr003_mcs20_col06",
+      "best_iter": 848,
+      "Val_RMSE": 9.544485129171296,
+      "Val_MAE": 5.303985874164053,
+      "Val_R2": 0.9221316937296702
+    },
+    {
+      "config": "nl63_lr003_mcs10_col06",
+      "best_iter": 1092,
+      "Val_RMSE": 9.60340692062517,
+      "Val_MAE": 5.426747953378923,
+      "Val_R2": 0.9211673038813506
+    },
+    {
+      "config": "nl95_lr003_mcs30_col08",
+      "best_iter": 808,
+      "Val_RMSE": 9.615025831997604,
+      "Val_MAE": 5.433134074413363,
+      "Val_R2": 0.9209764332436503
+    },
+    {
+      "config": "nl63_lr003_mcs20_col07",
+      "best_iter": 1091,
+      "Val_RMSE": 9.615746936423072,
+      "Val_MAE": 5.432641398936718,
+      "Val_R2": 0.9209645796341973
+    },
+    {
+      "config": "nl63_lr005_mcs20_col07",
+      "best_iter": 645,
+      "Val_RMSE": 9.663835088562278,
+      "Val_MAE": 5.469622789384015,
+      "Val_R2": 0.9201720939596943
+    },
+    {
+      "config": "nl31_lr003_mcs20_col07",
+      "best_iter": 1383,
+      "Val_RMSE": 9.726567124433165,
+      "Val_MAE": 5.658598992819867,
+      "Val_R2": 0.9191323368063682
+    }
+  ],
+  "best_lgb_cfg": {
+    "num_leaves": 127,
+    "learning_rate": 0.03,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.6,
+    "reg_alpha": 0.1,
+    "reg_lambda": 5.0
+  },
+  "lgb_cv_best_iters": [
+    848,
+    668,
+    543,
+    535,
+    599
+  ],
+  "lgb_refit_iters": 599,
+  "nn_tuning": [
+    {
+      "config": "d256_b2_do010_qt",
+      "best_epoch": 153,
+      "stopped_epoch": 178,
+      "early_stopped": true,
+      "Val_RMSE": 10.067191688094773,
+      "Val_MAE": 6.126103336360593,
+      "Val_R2": 0.9133691863928933
+    },
+    {
+      "config": "d256_b3_do015_qt",
+      "best_epoch": 189,
+      "stopped_epoch": 214,
+      "early_stopped": true,
+      "Val_RMSE": 10.228535685697441,
+      "Val_MAE": 6.394045498484407,
+      "Val_R2": 0.9105701203164107
+    },
+    {
+      "config": "d384_b3_do020_qt",
+      "best_epoch": 153,
+      "stopped_epoch": 178,
+      "early_stopped": true,
+      "Val_RMSE": 10.565446701022598,
+      "Val_MAE": 6.893146651250192,
+      "Val_R2": 0.9045817506837781
+    },
+    {
+      "config": "d256_b3_do015_std",
+      "best_epoch": 225,
+      "stopped_epoch": 250,
+      "early_stopped": true,
+      "Val_RMSE": 11.042111214211323,
+      "Val_MAE": 6.987017686111848,
+      "Val_R2": 0.8957778684706332
+    }
+  ],
+  "best_nn_cfg": {
+    "hidden_dim": 256,
+    "n_blocks": 2,
+    "dropout": 0.1,
+    "lr": 0.002,
+    "scaler_name": "quantile"
+  },
+  "nn_cv_best_epochs": [
+    153,
+    185,
+    132,
+    184,
+    234
+  ],
+  "nn_refit_epochs": 184,
+  "nn_fold0_early_stopped": true,
+  "resnet_params": 285953,
   "model_results": [
     {
       "Model": "Ridge Regression (Linear Baseline)",
       "Family": "Linear",
-      "Val_RMSE": 17.85460794820819,
-      "Val_MAE": 13.58275912126505,
-      "Val_R2": 0.7290465945342641,
-      "Test_RMSE": 17.123246950200475,
-      "Test_MAE": 13.07300619323274,
-      "Test_R2": 0.7502655878805929
+      "CV_RMSE_mean": 17.406070072727452,
+      "CV_RMSE_std": 0.38305462790520733,
+      "CV_MAE_mean": 12.880111799609281,
+      "CV_MAE_std": 0.22428898104435216,
+      "CV_R2_mean": 0.7458290321567572,
+      "CV_R2_std": 0.008909380118834017,
+      "Test_RMSE": 17.4119799585618,
+      "Test_RMSE_unclipped": 17.741345305293873,
+      "Test_MAE": 12.756022288966237,
+      "Test_R2": 0.7153695440574619,
+      "Test_Neg_Raw": 315
     },
     {
       "Model": "XGBoost Regressor",
       "Family": "GBDT (Depth-wise)",
-      "Val_RMSE": 9.35071082064622,
-      "Val_MAE": 5.459070122841437,
-      "Val_R2": 0.9256838454016666,
-      "Test_RMSE": 9.208088035468473,
-      "Test_MAE": 5.437363099122015,
-      "Test_R2": 0.9277820634412852
+      "CV_RMSE_mean": 9.412676523548933,
+      "CV_RMSE_std": 0.2703600065628316,
+      "CV_MAE_mean": 5.437671131274743,
+      "CV_MAE_std": 0.1889225725182291,
+      "CV_R2_mean": 0.9255547391669696,
+      "CV_R2_std": 0.005685664375233855,
+      "Test_RMSE": 9.883376923468413,
+      "Test_RMSE_unclipped": 9.88338240334468,
+      "Test_MAE": 5.406969946701649,
+      "Test_R2": 0.9082944186990183,
+      "Test_Neg_Raw": 8
     },
     {
       "Model": "LightGBM Regressor",
       "Family": "GBDT (Leaf-wise)",
-      "Val_RMSE": 9.310704003934557,
-      "Val_MAE": 5.3894644329685475,
-      "Val_R2": 0.9263184051794808,
-      "Test_RMSE": 9.181471132573696,
-      "Test_MAE": 5.3447907078796835,
-      "Test_R2": 0.9281989664108224
+      "CV_RMSE_mean": 9.42993592173354,
+      "CV_RMSE_std": 0.2355518281677389,
+      "CV_MAE_mean": 5.465954110137729,
+      "CV_MAE_std": 0.19856575971038312,
+      "CV_R2_mean": 0.925299620450444,
+      "CV_R2_std": 0.005245052074156036,
+      "Test_RMSE": 9.910644127756274,
+      "Test_RMSE_unclipped": 9.91074605400149,
+      "Test_MAE": 5.442721621096528,
+      "Test_R2": 0.9077877084472893,
+      "Test_Neg_Raw": 12
     },
     {
       "Model": "PyTorch Tabular ResNet",
       "Family": "Deep Learning",
-      "Val_RMSE": 10.003608245607879,
-      "Val_MAE": 5.895767877880252,
-      "Val_R2": 0.9149435350943762,
-      "Test_RMSE": 9.91315089321276,
-      "Test_MAE": 5.863851136349302,
-      "Test_R2": 0.9162992048925719
+      "CV_RMSE_mean": 10.03890374715429,
+      "CV_RMSE_std": 0.3883571209732348,
+      "CV_MAE_mean": 6.363130882574549,
+      "CV_MAE_std": 0.2882964351238381,
+      "CV_R2_mean": 0.9151786244785297,
+      "CV_R2_std": 0.008909908871592268,
+      "Test_RMSE": 10.74860705582277,
+      "Test_RMSE_unclipped": 10.748734087102704,
+      "Test_MAE": 6.578728163768735,
+      "Test_R2": 0.8915350490930444,
+      "Test_Neg_Raw": 127
     }
   ],
-  "best_model": "LightGBM Regressor",
+  "best_model": "XGBoost Regressor",
   "regime_errors": [
     {
       "Tc Regime": "Low (<10 K)",
-      "Count": 1154,
-      "RMSE (K)": 4.580944908318202,
-      "MAE (K)": 2.3729617009559347
+      "Count": 1193,
+      "RMSE (K)": 4.7571948730666005,
+      "MAE (K)": 2.4581717063745128
     },
     {
       "Tc Regime": "Moderate (10-40 K)",
-      "Count": 935,
-      "RMSE (K)": 9.344028939471194,
-      "MAE (K)": 5.596239172049845
+      "Count": 991,
+      "RMSE (K)": 10.492600144221829,
+      "MAE (K)": 5.654426240853657
     },
     {
       "Tc Regime": "High (40-80 K)",
-      "Count": 561,
-      "RMSE (K)": 11.783831221364329,
-      "MAE (K)": 8.799455599084155
+      "Count": 553,
+      "RMSE (K)": 12.510530929261503,
+      "MAE (K)": 8.938559061847155
     },
     {
       "Tc Regime": "Very High (>=80 K)",
-      "Count": 530,
-      "RMSE (K)": 12.613259526566175,
-      "MAE (K)": 7.715204587172505
+      "Count": 455,
+      "RMSE (K)": 13.997160022669716,
+      "MAE (K)": 8.307449798416306
     }
   ],
   "top10_importance": {
-    "range_ThermalConductivity": 31.533319627319912,
-    "range_atomic_radius": 10.136050696539769,
-    "wtd_std_ThermalConductivity": 8.580456565853817,
-    "wtd_gmean_ThermalConductivity": 6.5370973791805635,
-    "wtd_mean_Valence": 4.560907122619503,
-    "wtd_mean_ThermalConductivity": 3.2213917393369207,
-    "wtd_gmean_ElectronAffinity": 2.4456739881989447,
-    "wtd_std_ElectronAffinity": 2.2365250223495106,
-    "wtd_gmean_Valence": 1.9544708581780028,
-    "wtd_entropy_atomic_mass": 1.8076923981185335
+    "range_ThermalConductivity": 63.57210827671685,
+    "range_atomic_radius": 11.52636267959388,
+    "wtd_std_ThermalConductivity": 4.746995013913521,
+    "wtd_gmean_ThermalConductivity": 1.4144888716925295,
+    "std_atomic_mass": 1.2801662710061896,
+    "wtd_std_ElectronAffinity": 1.1223305428468506,
+    "wtd_gmean_ElectronAffinity": 1.0377035451131944,
+    "wtd_gmean_Valence": 0.9125501405900401,
+    "wtd_mean_ThermalConductivity": 0.6977566246613242,
+    "gmean_Valence": 0.6130811608277903
   },
-  "grouped_split": {
-    "train": 14956,
-    "val": 3152,
-    "test": 3089,
-    "lgb_best_iter": 1055,
-    "val_metrics": {
-      "RMSE": 9.83831297916296,
-      "MAE": 5.542075839529397,
-      "R2": 0.9093308277606271
+  "top10_shap": {
+    "range_ThermalConductivity": 9.692963600158691,
+    "wtd_std_ThermalConductivity": 4.437633514404297,
+    "range_atomic_radius": 3.5744216442108154,
+    "wtd_std_ElectronAffinity": 1.974057912826538,
+    "wtd_gmean_Valence": 1.9122668504714966,
+    "wtd_gmean_ThermalConductivity": 1.6460232734680176,
+    "wtd_mean_Valence": 1.3660074472427368,
+    "std_atomic_mass": 1.2822359800338745,
+    "wtd_gmean_ElectronAffinity": 1.0735701322555542,
+    "wtd_mean_ThermalConductivity": 0.9525226354598999
+  },
+  "protocol_comparison_full_5fold": {
+    "stratified_row_cv": {
+      "RMSE_mean": 9.12019898188025,
+      "RMSE_std": 0.12051540695458017,
+      "MAE_mean": 5.120218864722643,
+      "MAE_std": 0.07618253521078062,
+      "R2_mean": 0.9291815309698702,
+      "R2_std": 0.0021505986665225486,
+      "total_neg_raw": 34
     },
-    "test_metrics": {
-      "RMSE": 9.2921437911296,
-      "MAE": 5.432590648386188,
-      "R2": 0.923336136707085
-    }
+    "composition_grouped_cv": {
+      "RMSE_mean": 9.320801235200662,
+      "RMSE_std": 0.4647482904402539,
+      "MAE_mean": 5.281765337603867,
+      "MAE_std": 0.21982767309689102,
+      "R2_mean": 0.925958422157813,
+      "R2_std": 0.005825838101313792,
+      "total_neg_raw": 29
+    },
+    "rmse_optimism_K": 0.2006022533204117
   }
 }
